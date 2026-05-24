@@ -47,6 +47,8 @@ do
 				TargetLastTarget()
 				PlaySound = _PlaySound
 			end
+		elseif not mouseover then
+			orig(unit, clicked, 1)
 		else
 			orig(unit, clicked, onself)
 		end
