@@ -60,7 +60,9 @@ do
 
 	function UseAction(action, clicked, onself)
 		local unit = mouseover
-		if IsValidUnit(unit) then
+		if unit == 'target' then
+			orig(action, clicked, onself)
+		elseif IsValidUnit(unit) then
 			UseActionOnUnit(action, clicked, onself, unit)
 		else
 			orig(action, clicked, onself)
