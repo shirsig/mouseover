@@ -35,8 +35,8 @@ do
 		return UnitIsEnemy and UnitIsEnemy('player', unit)
 	end
 
-	local function IsHelpful(unit)
-		return IsHelpfulAction and IsHelpfulAction(unit)
+	local function IsHarmful(unit)
+		return IsHarmfulAction and IsHarmfulAction(unit)
 	end
 
 	local function IsPlayer(unit)
@@ -68,14 +68,15 @@ do
 		if not UnitName'target' then
 			orig(unit, clicked, 1)
 		elseif IsEnemy('target') then
-			if IsHelpful(unit) then
+			local harmful = IsHarmful(unit)
+			if harmful then
+				orig(unit, clicked, onself)
+			else
 				if mouseover and mouseover ~= 'target' and IsPlayer(mouseover) then
 					UseActionOnMouseover(unit, clicked, onself)
 				else
 					orig(unit, clicked, 1)
 				end
-			else
-				orig(unit, clicked, onself)
 			end
 		else
 			orig(unit, clicked, onself)
