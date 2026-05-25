@@ -27,30 +27,41 @@ end
 do
 	local pass = function() end
 	local orig = UseAction
+
+	local function UseActionOnMouseover(unit, clicked, onself)
+		local _PlaySound = PlaySound
+		local target = UnitName'target'
+		PlaySound = pass
+		ClearTarget()
+		PlaySound = _PlaySound
+		do
+			local autoSelfCast = GetCVar'autoSelfCast'
+			SetCVar('autoSelfCast', nil)
+			orig(unit, clicked, onself)
+			SetCVar('autoSelfCast', autoSelfCast)
+		end
+		SpellTargetUnit(mouseover)
+		if target then
+			PlaySound = pass
+			TargetLastTarget()
+			PlaySound = _PlaySound
+		end
+	end
+
 	function UseAction(unit, clicked, onself)
 		local mouseover = mouseover
-		if mouseover and mouseover ~= 'target' then
-			local _PlaySound = PlaySound
-			local target = UnitName'target'
-			PlaySound = pass
-			ClearTarget()
-			PlaySound = _PlaySound
-			do
-				local autoSelfCast = GetCVar'autoSelfCast'
-				SetCVar('autoSelfCast', nil)
+		if not UnitName'target' then
+			orig(unit, clicked, 1)
+		elseif UnitCanAttack('player', 'target') then
+			if IsHelpfulAction(unit) then
+				if mouseover and mouseover ~= 'target' and UnitIsPlayer(mouseover) then
+					UseActionOnMouseover(unit, clicked, onself)
+				else
+					orig(unit, clicked, 1)
+				end
+			else
 				orig(unit, clicked, onself)
-				SetCVar('autoSelfCast', autoSelfCast)
 			end
-			SpellTargetUnit(mouseover)
-			if target then
-				PlaySound = pass
-				TargetLastTarget()
-				PlaySound = _PlaySound
-			end
-		elseif not UnitName'target' then
-			orig(unit, clicked, 1)
-		elseif UnitCanAttack('player', 'target') and IsHelpfulAction(unit) then
-			orig(unit, clicked, 1)
 		else
 			orig(unit, clicked, onself)
 		end
