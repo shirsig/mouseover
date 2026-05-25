@@ -49,6 +49,8 @@ do
 			end
 		elseif not UnitName'target' then
 			orig(unit, clicked, 1)
+		elseif UnitCanAttack('player', 'target') and IsHelpfulAction(unit) then
+			orig(unit, clicked, 1)
 		else
 			orig(unit, clicked, onself)
 		end
