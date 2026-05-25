@@ -6,11 +6,11 @@ mouseover fallback for helpful actions.
 
 When you use an action, the addon checks your current target first.
 
-If your target is an enemy, harmful actions cast on that target normally.
+If your target is an enemy, attack actions cast on that target normally.
 
-If your target is an enemy and the action is helpful, the addon casts it on a
-hovered player unit frame when available. If there is no hovered player unit,
-it self-casts instead.
+If your target is an enemy and the action is not an attack action, the addon
+casts it on a hovered player unit frame when available. If there is no hovered
+player unit, it self-casts instead.
 
 If your target is friendly, helpful actions cast on that target normally.
 

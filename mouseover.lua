@@ -36,7 +36,7 @@ do
 	end
 
 	local function IsHarmful(unit)
-		return IsHarmfulAction and IsHarmfulAction(unit)
+		return IsAttackAction and IsAttackAction(unit)
 	end
 
 	local function IsPlayer(unit)
