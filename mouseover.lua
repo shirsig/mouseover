@@ -28,6 +28,21 @@ do
 	local pass = function() end
 	local orig = UseAction
 
+	local function IsEnemy(unit)
+		if UnitCanAttack then
+			return UnitCanAttack('player', unit)
+		end
+		return UnitIsEnemy and UnitIsEnemy('player', unit)
+	end
+
+	local function IsHelpful(unit)
+		return IsHelpfulAction and IsHelpfulAction(unit)
+	end
+
+	local function IsPlayer(unit)
+		return UnitIsPlayer and UnitIsPlayer(unit)
+	end
+
 	local function UseActionOnMouseover(unit, clicked, onself)
 		local _PlaySound = PlaySound
 		local target = UnitName'target'
@@ -52,9 +67,9 @@ do
 		local mouseover = mouseover
 		if not UnitName'target' then
 			orig(unit, clicked, 1)
-		elseif UnitCanAttack('player', 'target') then
-			if IsHelpfulAction(unit) then
-				if mouseover and mouseover ~= 'target' and UnitIsPlayer(mouseover) then
+		elseif IsEnemy('target') then
+			if IsHelpful(unit) then
+				if mouseover and mouseover ~= 'target' and IsPlayer(mouseover) then
 					UseActionOnMouseover(unit, clicked, onself)
 				else
 					orig(unit, clicked, 1)
