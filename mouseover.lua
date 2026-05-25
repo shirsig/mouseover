@@ -62,10 +62,8 @@ do
 		local unit = mouseover
 		if IsValidUnit(unit) then
 			UseActionOnUnit(action, clicked, onself, unit)
-		elseif UnitName'target' then
-			orig(action, clicked, onself)
 		else
-			orig(action, clicked, 1)
+			orig(action, clicked, onself)
 		end
 	end
 end
