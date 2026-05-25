@@ -27,28 +27,52 @@ end
 do
 	local pass = function() end
 	local orig = UseAction
-	function UseAction(unit, clicked, onself)
-		local mouseover = mouseover
-		if mouseover and mouseover ~= 'target' then
-			local _PlaySound = PlaySound
-			local target = UnitName'target'
+
+	local function IsValidUnit(unit)
+		if not unit then
+			return nil
+		end
+		if UnitExists then
+			return UnitExists(unit)
+		end
+		return UnitName(unit)
+	end
+
+	local function IsEnemy(unit)
+		if UnitCanAttack then
+			return UnitCanAttack('player', unit)
+		end
+		return UnitIsEnemy and UnitIsEnemy('player', unit)
+	end
+
+	local function UseActionOnUnit(action, clicked, onself, unit)
+		local _PlaySound = PlaySound
+		local target = UnitName'target'
+		PlaySound = pass
+		ClearTarget()
+		PlaySound = _PlaySound
+		do
+			local autoSelfCast = GetCVar'autoSelfCast'
+			SetCVar('autoSelfCast', nil)
+			orig(action, clicked, onself)
+			SetCVar('autoSelfCast', autoSelfCast)
+		end
+		SpellTargetUnit(unit)
+		if target then
 			PlaySound = pass
-			ClearTarget()
+			TargetLastTarget()
 			PlaySound = _PlaySound
-			do
-				local autoSelfCast = GetCVar'autoSelfCast'
-				SetCVar('autoSelfCast', nil)
-				orig(unit, clicked, onself)
-				SetCVar('autoSelfCast', autoSelfCast)
-			end
-			SpellTargetUnit(mouseover)
-			if target then
-				PlaySound = pass
-				TargetLastTarget()
-				PlaySound = _PlaySound
-			end
+		end
+	end
+
+	function UseAction(action, clicked, onself)
+		local unit = mouseover
+		if UnitName'target' and IsEnemy('target') and IsValidUnit(unit) then
+			UseActionOnUnit(action, clicked, onself, unit)
+		elseif UnitName'target' and IsEnemy('target') then
+			orig(action, clicked, onself)
 		else
-			orig(unit, clicked, onself)
+			orig(action, clicked, 1)
 		end
 	end
 end
