@@ -38,13 +38,6 @@ do
 		return UnitName(unit)
 	end
 
-	local function IsEnemy(unit)
-		if UnitCanAttack then
-			return UnitCanAttack('player', unit)
-		end
-		return UnitIsEnemy and UnitIsEnemy('player', unit)
-	end
-
 	local function UseActionOnUnit(action, clicked, onself, unit)
 		local _PlaySound = PlaySound
 		local target = UnitName'target'
@@ -67,9 +60,9 @@ do
 
 	function UseAction(action, clicked, onself)
 		local unit = mouseover
-		if UnitName'target' and IsEnemy('target') and IsValidUnit(unit) then
+		if IsValidUnit(unit) then
 			UseActionOnUnit(action, clicked, onself, unit)
-		elseif UnitName'target' and IsEnemy('target') then
+		elseif UnitName'target' then
 			orig(action, clicked, onself)
 		else
 			orig(action, clicked, 1)

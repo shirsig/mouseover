@@ -6,14 +6,14 @@
 
 Cast on the mouseover unit.
 
-### Enemy Target + Mouseover Frame
+### Target + Mouseover Frame
 
 Cast on the mouseover unit.
 
-### Enemy Target + No Mouseover Frame
+### Target + No Mouseover Frame
 
 Cast on the current target.
 
-### Friendly Target
+### No Target + No Mouseover Frame
 
-Cast on the current target.
+Self-cast.
